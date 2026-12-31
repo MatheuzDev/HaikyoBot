@@ -1,15 +1,19 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=2500&pause=900&color=FFFFFF&background=0D1117&center=true&vCenter=true&width=600&lines=Haikyo+X+Bot;Criado+por+Matheuzdev;Bot+de+WhatsApp+completo;Mo%C3%A7ambique+%F0%9F%87%B2%F0%9F%87%BF" alt="Haikyo X Bot">
+</div>
 
-# 🪷 Hɑɪƙყø 乂 ʙᴏᴛ
+<img src="haikyo.svg" alt="Haikyo X Bot" width="100%">
 
-<img src="assets/banner.jpg" alt="Banner do Haikyo X Bot" width="100%">
+<div align="center">
+
+### Hɑɪƙყø 乂 ʙᴏᴛ
+
+<img src="capa.jpg" alt="Banner do Haikyo X Bot" width="100%">
 
 ![Versão](https://img.shields.io/badge/VERS%C3%83O-3.2.0-black?style=for-the-badge)
 ![Autor](https://img.shields.io/badge/AUTOR-MATHEUZDEV-white?style=for-the-badge&logo=github&logoColor=white&labelColor=555555)
 ![Node](https://img.shields.io/badge/NODE-22%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Licença](https://img.shields.io/badge/LICEN%C3%87A-APACHE%202.0-blue?style=for-the-badge)
+![Direitos reservados](https://img.shields.io/badge/DIREITOS-RESERVADOS-e0182d?style=for-the-badge)
 
 [![WhatsApp](https://img.shields.io/badge/WHATSAPP-DONO-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/258870508082)
 [![Site](https://img.shields.io/badge/SITE-OFICIAL-black?style=for-the-badge&logo=vercel)](https://haikyo-bot-site-dev.vercel.app)
@@ -31,16 +35,16 @@
 
 | Sistema | O que faz |
 |---|---|
-| 🤖 Inteligência Artificial | Gemini, Claude, GPT, DeepSeek, Qwen e mais (com as tuas chaves de API) |
-| 🛡️ Proteções | Anti-link, anti-spam, anti-flood, anti-fake, anti-raid e outras |
-| 👑 Administração | Ban, promover, mute, advertências, marcar todos |
-| 🎨 Logos | Logótipos, capas e banners com IA |
-| 🖼️ Figurinhas | Sticker, texto animado, `brat`, `qc`, packs por tema |
-| 📥 Downloads | YouTube, TikTok, Instagram, Facebook, Pinterest, MEGA, MediaFire |
-| 🔎 Pesquisas | Web, imagens, TikTok, clima, APK |
-| 👋 Boas-vindas | Cartazes com foto e fundo personalizado |
-| 👁️ Revelação | Visualização única e mensagens apagadas |
-| 💸 Aluguer | Planos com pagamento Pix (ativação manual) |
+| <img src="https://api.iconify.design/lucide/bot.svg?color=%239ca0ab" width="18" alt=""> Inteligência Artificial | Gemini, Claude, GPT, DeepSeek, Qwen e mais (com as tuas chaves de API) |
+| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%239ca0ab" width="18" alt=""> Proteções | Anti-link, anti-spam, anti-flood, anti-fake, anti-raid e outras |
+| <img src="https://api.iconify.design/lucide/crown.svg?color=%239ca0ab" width="18" alt=""> Administração | Ban, promover, mute, advertências, marcar todos |
+| <img src="https://api.iconify.design/lucide/palette.svg?color=%239ca0ab" width="18" alt=""> Logos | Logótipos, capas e banners com IA |
+| <img src="https://api.iconify.design/lucide/sticker.svg?color=%239ca0ab" width="18" alt=""> Figurinhas | Sticker, texto animado, `brat`, `qc`, packs por tema |
+| <img src="https://api.iconify.design/lucide/download.svg?color=%239ca0ab" width="18" alt=""> Downloads | YouTube, TikTok, Instagram, Facebook, Pinterest, MEGA, MediaFire |
+| <img src="https://api.iconify.design/lucide/search.svg?color=%239ca0ab" width="18" alt=""> Pesquisas | Web, imagens, TikTok, clima, APK |
+| <img src="https://api.iconify.design/lucide/hand.svg?color=%239ca0ab" width="18" alt=""> Boas-vindas | Cartazes com foto e fundo personalizado |
+| <img src="https://api.iconify.design/lucide/eye.svg?color=%239ca0ab" width="18" alt=""> Revelação | Visualização única e mensagens apagadas |
+| <img src="https://api.iconify.design/lucide/wallet.svg?color=%239ca0ab" width="18" alt=""> Aluguer | Planos com pagamento Pix (ativação manual) |
 
 Algumas funções dependem de chaves de API ou de serviços externos, que podem mudar ou falhar.
 
@@ -126,11 +130,11 @@ Escreve `menu` para ver as categorias ou `/listacmd` para a lista rápida.
       Desenvolvedor principal<br><br>
       <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
       <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"><br>
-      <a href="https://wa.me/258870508082">WhatsApp: +258 87 050 8082</a>
+      <a href="https://wa.me/258870508082">WhatsApp</a>
     </td>
   </tr>
 </table>
 
 ## 📄 Licença
 
-[Apache 2.0](LICENSE) © 2026 Matheuzdev
+© 2027 Matheuzdev. **Todos os direitos reservados.** Não é permitido copiar, modificar, redistribuir ou vender este projeto sem autorização escrita do autor. Ver [LICENSE](LICENSE).
