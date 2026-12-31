@@ -38,7 +38,8 @@ export const menus = {
     ['id', 'teus identificadores'],
     ['dono', 'contacto do dono'],
     ['listacmd', 'lista rápida de comandos'],
-    ['atalhos', 'nomes curtos dos comandos']
+    ['atalhos', 'nomes curtos dos comandos'],
+    ['devchat <pedido>', 'desenvolve através do chat do Base44 (só o dono)']
   ],
   REVELAÇÃO: [
     ['revelar', 'revela a visualização única marcada'],

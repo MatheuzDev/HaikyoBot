@@ -30,6 +30,7 @@ import * as aluguel from './comandos/aluguel.js'
 import * as protecoes from './comandos/protecoes.js'
 import * as figurinhas from './comandos/figurinhas.js'
 import * as utilidades from './comandos/utilidades.js'
+import * as devchat from './comandos/devchat.js'
 import { enviarErro } from './erros.js'
 import { cartaoLocalizacao, cartaoContacto } from './cartoes.js'
 import { executarCatalogo, downloadsCatalogo, menusCatalogo } from './catalogo.js'
@@ -262,6 +263,7 @@ async function despachar(ctx) {
   if (ehGrupo && menuDoCmd && menusDesligados(jid).has(menuDoCmd)) {
     return erro(`O menu ${menuDoCmd.toUpperCase()} está desligado neste grupo. Um admin liga com ${p}menuon ${menuDoCmd}.`)
   }
+  if (await devchat.executar(ctx)) return
   if (await menumedia.executar(ctx)) return
   if (await protecoes.executar(ctx)) return
   if (await figurinhas.executar(ctx)) return
