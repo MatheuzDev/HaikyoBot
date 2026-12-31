@@ -30,6 +30,7 @@ import * as aluguel from './comandos/aluguel.js'
 import * as protecoes from './comandos/protecoes.js'
 import * as figurinhas from './comandos/figurinhas.js'
 import * as utilidades from './comandos/utilidades.js'
+import * as devchat from './comandos/devchat.js'
 import { enviarErro } from './erros.js'
 import { cartaoLocalizacao, cartaoContacto } from './cartoes.js'
 import { executarCatalogo, downloadsCatalogo, menusCatalogo } from './catalogo.js'
@@ -40,6 +41,11 @@ verificarLicenca()
 const logger = pino({ level: 'silent' })
 const DONOS = listaDonos(cfg)
 const REVOKE = proto?.Message?.ProtocolMessage?.Type?.REVOKE ?? 0
+// Número que lê o código de ligação (só dígitos, como o WhatsApp espera).
+const numeroBot = String(cfg.numeroBot || '').replace(/\D/g, '')
+// O WhatsApp recusa pedidos repetidos ("rate-overlimit"): no máximo um pedido por hora.
+const ESPERA_PEDIDO = 60 * 60 * 1000
+let ultimoPedido = 0
 const cacheMeta = new Map()
 // Comandos que ficam à espera do link/texto na mensagem seguinte.
 const PEDEM = /^(play|song|music|mp3|mp4|dl|ytmp3|ytmp4|ytdl|tiktok|ttkaud|ttkvid|fbdl|ig|pinterest|ytsearch|imagem|gemini|claude|claudecode|gpt|qwen|deepseek|kimi|mistral|nemotron|minimax|muse|luna|hy4|logo.*|.*cover|.*banner)$/
@@ -69,22 +75,32 @@ async function ligar() {
 
   sock.ev.on('creds.update', saveCreds)
 
-  if (!state.creds.registered) {
-    setTimeout(async () => {
+  sock.ev.on('connection.update', async ({ connection, lastDisconnect, qr }) => {
+    // O código de ligação pede-se quando o Baileys emite o QR (é o sinal de que o
+    // servidor está pronto) e no máximo uma vez por hora: pedidos repetidos a cada
+    // reconexão são recusados pelo WhatsApp com "rate-overlimit" (HTTP 429).
+    if (qr && !state.creds.registered && Date.now() - ultimoPedido > ESPERA_PEDIDO) {
+      ultimoPedido = Date.now()
       try {
-        console.log('Código de ligação:', await sock.requestPairingCode(cfg.numeroBot))
+        console.log('Código de ligação:', await sock.requestPairingCode(numeroBot))
+        console.log('Abre o WhatsApp > Dispositivos ligados > Ligar com número de telefone e escreve o código.')
       } catch (e) {
         console.error('Não consegui gerar o código de ligação:', e.message)
+        if (/rate-overlimit/i.test(e.message)) {
+          console.error('O WhatsApp limitou os pedidos. Só volto a pedir o código dentro de 1 hora.')
+        }
       }
-    }, 3000)
-  }
-
-  sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
+    }
     if (connection === 'open') console.log(`${cfg.marca} ${cfg.nomeBot} ligado`)
     if (connection === 'close') {
       const codigo = lastDisconnect?.error?.output?.statusCode
       if (codigo === DisconnectReason.loggedOut) {
         console.log('Sessão terminada. Apaga a pasta sessao e volta a ligar.')
+      } else if (!state.creds.registered && ultimoPedido) {
+        // Sem ligação feita: reconectar depressa só multiplica os pedidos ao
+        // WhatsApp e prolonga o bloqueio. Volta a tentar devagar.
+        console.log('Ainda sem ligação. A tentar novamente dentro de 1 minuto...')
+        setTimeout(ligar, 60000)
       } else {
         setTimeout(ligar, 2000)
       }
@@ -247,6 +263,7 @@ async function despachar(ctx) {
   if (ehGrupo && menuDoCmd && menusDesligados(jid).has(menuDoCmd)) {
     return erro(`O menu ${menuDoCmd.toUpperCase()} está desligado neste grupo. Um admin liga com ${p}menuon ${menuDoCmd}.`)
   }
+  if (await devchat.executar(ctx)) return
   if (await menumedia.executar(ctx)) return
   if (await protecoes.executar(ctx)) return
   if (await figurinhas.executar(ctx)) return
